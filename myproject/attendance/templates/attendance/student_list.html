@@ -1,0 +1,57 @@
+
+
+{% extends 'attendance/base.html' %}
+
+{% block content %}
+<div class="flex justify-center items-center py-10">
+    <div class="bg-white w-full max-w-md p-6 rounded-xl shadow-lg">
+
+        <h2 class="text-2xl font-bold text-center mb-5 text-gray-800">
+            Student Records
+        </h2>
+
+        <!-- Form -->
+        <form method="POST" class="space-y-4">
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Student Name"
+                required
+                class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+
+            <input
+                type="text"
+                name="roll"
+                placeholder="Roll No"
+                required
+                class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+
+            <button
+                type="submit"
+                class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition"
+            >
+                Add Student
+            </button>
+        </form>
+
+        <!-- Student List -->
+        <div class="mt-6">
+            {% for s in students %}
+                <div class="flex justify-between items-center py-2 border-b">
+                    <span class="font-medium text-gray-700">{{ s.name }}</span>
+                    <span class="text-gray-500">{{ s.roll_no }}</span>
+                </div>
+            {% empty %}
+                <p class="text-center text-gray-500 mt-4">
+                    No students added yet..
+                </p>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+{% endblock %}

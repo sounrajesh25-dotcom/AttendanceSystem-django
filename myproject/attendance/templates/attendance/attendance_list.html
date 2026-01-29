@@ -1,0 +1,42 @@
+
+
+{% extends 'attendance/base.html' %}
+
+{% block content %}
+<div class="flex justify-center items-center py-10">
+    <div class="bg-white w-full max-w-xl p-6 rounded-xl shadow-lg">
+
+        <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">
+            Attendance Records
+        </h2>
+
+        {% for r in records %}
+            <div class="flex justify-between items-center py-3 border-b last:border-none">
+                <div>
+                    <p class="font-semibold text-gray-700">
+                        {{ r.student.name }}
+                    </p>
+                    <p class="text-sm text-gray-500">
+                        {{ r.date }}
+                    </p>
+                </div>
+
+                {% if r.present %}
+                    <span class="px-3 py-1 text-sm font-semibold text-green-700 bg-green-100 rounded-full">
+                        Present
+                    </span>
+                {% else %}
+                    <span class="px-3 py-1 text-sm font-semibold text-red-700 bg-red-100 rounded-full">
+                        Absent
+                    </span>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p class="text-center text-gray-500">
+                No attendance records found.
+            </p>
+        {% endfor %}
+
+    </div>
+</div>
+{% endblock %}
